@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitalii Myrnyi – AI Video Ads</title>
+<meta name="description" content="Short video ads made with AI, from script to final cut: UGC-style ads, product ads and motion graphics for TikTok, Reels and Shorts.">
+<meta name="theme-color" content="#101010">
+<meta property="og:title" content="Vitalii Myrnyi – AI Video Ads">
+<meta property="og:description" content="Short video ads made with AI, from script to final cut.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myrnyivitalii.github.io/portfolio/">
+<meta property="og:image" content="https://myrnyivitalii.github.io/portfolio/media/dinner-in-coats.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Cpath d='M17 18h7l8.2 21.5L40.4 18H47L34.6 47h-5.2z' fill='%23ece9e2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="top">
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1 class="name"><span class="mask"><span class="rise">Vitalii Myrnyi</span></span></h1>
+  <a class="reach" href="https://t.me/myrnyi_vitalii" target="_blank" rel="noopener">Reach out</a>
+</header>
+
+<main>
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="bar">
+      <h2 id="work-title" class="label"><span class="wide">AI video ads <span class="dot">·</span> </span>Selected work, 2026</h2>
+      <button id="sort" class="label sort" type="button" aria-live="polite">Newest first <span aria-hidden="true">↓</span></button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <noscript>
+      <ul class="plain">
+        <li><a href="media/around-the-corner.mp4">Around the Corner – product ad, 0:18</a></li>
+        <li><a href="media/dinner-in-coats.mp4">Dinner in Coats – UGC ad, 0:34</a></li>
+        <li><a href="media/customer-reviews.mp4">Customer Reviews – motion, 0:12</a></li>
+        <li><a href="media/motor-carousel.mp4">Motor Carousel – product ad, 0:18</a></li>
+        <li><a href="media/basically-the-same.mp4">Basically the Same – UGC ad, 1:16</a></li>
+      </ul>
+    </noscript>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-title">
+    <p class="label">Services</p>
+    <h2 id="services-title" class="display">Short video ads, made with AI<br>from script to final cut.</h2>
+    <ol class="offer">
+      <li>
+        <span class="label"><span class="n">01</span> UGC-style ads</span>
+        <p>A person, a problem, your product. I write the story for your customer and generate the characters, the footage and the voice. 20–75 seconds.</p>
+      </li>
+      <li>
+        <span class="label"><span class="n">02</span> Product ads</span>
+        <p>Your product in motion: carousels, close-ups, your site or app shown on a phone in the shot. No actors, no voice-over. 10–20 seconds.</p>
+      </li>
+      <li>
+        <span class="label"><span class="n">03</span> Motion graphics</span>
+        <p>Reviews, prices and offers animated from a static post. Loops without a visible cut for Reels and feeds.</p>
+      </li>
+    </ol>
+    <p class="note">Every video is vertical, with music and sound effects, and keeps all text inside the area TikTok, Reels and Shorts don’t cover with buttons.</p>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <p class="label">Contact</p>
+    <h2 id="contact-title" class="display">Have a product to show?<br>Send me a link to it.</h2>
+    <p class="links">
+      <a class="big" href="https://t.me/myrnyi_vitalii" target="_blank" rel="noopener"><span class="label">Telegram</span><span class="val">@myrnyi_vitalii</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="big" id="mail" href="#contact"><span class="label">Email</span><span class="val">Show address</span><span class="arr" aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="label">© 2026 Vitalii Myrnyi</span>
+  <a class="label" href="#work">Back to top ↑</a>
+</footer>
+
+<dialog id="viewer" class="viewer" aria-labelledby="v-title">
+  <div class="viewer__in">
+    <div class="viewer__stage">
+      <video id="v-video" controls playsinline preload="none"></video>
+    </div>
+    <div class="viewer__info">
+      <div class="viewer__head">
+        <span id="v-count" class="label"></span>
+        <button id="v-close" class="label btn" type="button" autofocus>Close ✕</button>
+      </div>
+      <h3 id="v-title" class="display"></h3>
+      <p id="v-about" class="about"></p>
+      <dl class="facts">
+        <div><dt class="label">Format</dt><dd id="v-format"></dd></div>
+        <div><dt class="label">Length</dt><dd id="v-length"></dd></div>
+        <div><dt class="label">Made</dt><dd id="v-date"></dd></div>
+        <div><dt class="label">Client</dt><dd id="v-client"></dd></div>
+        <div><dt class="label">My part</dt><dd id="v-role"></dd></div>
+      </dl>
+      <a class="label ask" href="https://t.me/myrnyi_vitalii" target="_blank" rel="noopener">Want one like this? Message me →</a>
+      <div class="viewer__nav">
+        <button id="v-prev" class="label btn" type="button">← Prev</button>
+        <button id="v-next" class="label btn" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="data/videos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -21,7 +21,7 @@
   --dim: #8f8c85;
   --line: #2a2927;
   --gap: 8px;
-  --maxw: 1680px;
+  --maxw: 2200px;
   --pad: 24px;
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -157,6 +157,17 @@ main { padding: 0 var(--pad); }
   .offer { grid-template-columns: 1fr; gap: 28px; }
   .big { grid-template-columns: 1fr auto; row-gap: 4px; }
   .big .label { grid-column: 1 / -1; }
+}
+
+/* Большие мониторы: подписи и поля чуть крупнее */
+@media (min-width: 1800px) {
+  :root { --pad: 32px; --gap: 10px; }
+  .label, .nav a, .reach, .tile__cap { font-size: 12.5px; }
+  .name { font-size: 104px; }
+  .offer p { font-size: 18px; }
+  .note { font-size: 16px; }
+  .tile__sound { width: 42px; height: 42px; right: 14px; bottom: 14px; }
+  .tile__sound svg { width: 21px; height: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

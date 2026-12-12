@@ -108,8 +108,16 @@
     btn.setAttribute('aria-label', 'Sound off: ' + t.dataset.title);
     var p = play(vid);
     if (p && p.catch) p.catch(function () { silence(t); });
+    tellOthers();
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) silenceAll(); });
+
+  // Звук играет только в одном месте: если сайт открыт в двух вкладках или окнах,
+  // включение звука в одной заглушает другую.
+  var chan = ('BroadcastChannel' in window) ? new BroadcastChannel('portfolio-sound') : null;
+  function tellOthers() { if (chan) chan.postMessage('sound'); }
+  if (chan) chan.onmessage = function () { silenceAll(); if (viewer.open && !player.paused) player.pause(); };
+  player.addEventListener('play', function () { silenceAll(); tellOthers(); });
 
   // Раскладка «лента» (выбор Виталика 12.12.2026): ролики стоят рядами одной высоты на всю ширину.
   // Высота ряда подбирается под высоту экрана, чтобы вертикальные ролики были видны целиком.
@@ -118,7 +126,7 @@
   function aspect(v) { return v.ratio[0] / v.ratio[1]; }
   function plan(items) {
     var width = grid.clientWidth || window.innerWidth;
-    var target = narrow.matches ? 340 : Math.max(320, Math.min(640, window.innerHeight - 215));
+    var target = narrow.matches ? 340 : Math.max(320, Math.min(800, window.innerHeight - 215));
     var total = items.reduce(function (s, v) { return s + aspect(v); }, 0);
     var rows = Math.max(1, Math.min(items.length, Math.round(total * target / width)));
     var out = [], row = [], sum = 0, done = 0;
@@ -142,7 +150,7 @@
     var top = grid.getBoundingClientRect().top + window.scrollY;
     var room = window.innerHeight - top - 58;
     if (room < 300) return;
-    var gaps = (firstRow.length - 1) * 8;
+    var gaps = (firstRow.length - 1) * (parseFloat(getComputedStyle(root).getPropertyValue('--gap')) || 8);
     var width = Math.round(sum * room + gaps);
     if (width < grid.clientWidth) root.style.setProperty('--maxw', Math.max(width, 720) + 'px');
   }

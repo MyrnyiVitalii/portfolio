@@ -66,6 +66,7 @@ main { padding: 0 var(--pad); }
 /* Лента: ряды одной высоты, ширина плитки – по пропорции ролика */
 .row { display: flex; gap: var(--gap); align-items: flex-start; }
 .row .tile { flex: var(--a, .5625) 1 0; }
+.row--short .tile { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) * var(--a) / var(--ref)); }
 
 .tile { min-width: 0; }
 .tile__media { position: relative; display: block; width: 100%; aspect-ratio: var(--ar, 9 / 16); background: var(--tile); overflow: hidden; cursor: pointer; }

@@ -125,21 +125,17 @@
   var pattern = '';
 
   function aspect(v) { return v.ratio[0] / v.ratio[1]; }
+  // Не больше 5 роликов в ряду (просьба Виталика 16.12.2026); лишние переходят на следующий ряд.
+  // На узком экране в ряду меньше роликов – сколько влезает. Все ряды одной высоты: неполный ряд не растягивается.
+  var MAX_IN_ROW = 5;
   function plan(items) {
     var width = grid.clientWidth || window.innerWidth;
     var target = narrow.matches ? 340 : Math.max(320, Math.min(800, window.innerHeight - 215));
     var total = items.reduce(function (s, v) { return s + aspect(v); }, 0);
     var rows = Math.max(1, Math.min(items.length, Math.round(total * target / width)));
-    var out = [], row = [], sum = 0, done = 0;
-    items.forEach(function (v, i) {
-      var a = aspect(v);
-      var goal = total * (out.length + 1) / rows;
-      var left = items.length - i;
-      var mustBreak = row.length && out.length < rows - 1 && (Math.abs(done + sum - goal) <= Math.abs(done + sum + a - goal));
-      if (mustBreak && left >= rows - out.length - 1) { out.push(row); done += sum; row = []; sum = 0; }
-      row.push(v); sum += a;
-    });
-    if (row.length) out.push(row);
+    var per = Math.max(1, Math.min(MAX_IN_ROW, Math.ceil(items.length / rows)));
+    var out = [];
+    for (var i = 0; i < items.length; i += per) out.push(items.slice(i, i + per));
     return out;
   }
 
@@ -166,8 +162,12 @@
     fitScreen(rows[0]);
     pattern = rows.map(function (r) { return r.length; }).join('-');
     var index = 0, first = null;
+    var per = rows[0].length;
+    var ref = rows[0].reduce(function (s, v) { return s + aspect(v); }, 0);
     rows.forEach(function (r) {
       var line = el('div', 'row');
+      // Неполный ряд: плитки того же размера, что в первом ряду, стоят слева.
+      if (r.length < per) { line.classList.add('row--short'); line.style.setProperty('--ref', ref.toFixed(4)); line.style.setProperty('--per', per); }
       r.forEach(function (v) {
         var t = tile(v, index++);
         t.style.setProperty('--a', aspect(v).toFixed(4));

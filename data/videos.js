@@ -4,6 +4,18 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'read-our-blog',
+    title: 'Read Our Blog',
+    format: '3D motion',
+    date: '2026-12-16',
+    seconds: 30,
+    ratio: [9, 16],
+    cost: 0.48,
+    client: 'United HVAC Motors',
+    role: '3D animation in Blender, motion design, edit, sound',
+    about: 'Twelve real article covers from the company blog ride a curved ribbon behind frosted-glass captions. One light source, so only the card in the centre catches the glint. Rendered in 1080p at 60 fps.'
+  },
+  {
     id: 'youtube-channel-feed',
     title: 'Channel Feed',
     format: 'Motion',

@@ -86,6 +86,7 @@ main { padding: 0 var(--pad); }
 .tile__cap .n { grid-area: 1 / 1; font-variant-numeric: tabular-nums; }
 .tile__cap .t { grid-area: 1 / 2 / 2 / 4; color: var(--fg); font-weight: 600; }
 .tile__cap .f { grid-area: 2 / 2; }
+.tile__cap .c { grid-area: 3 / 2 / 4 / 4; font-variant-numeric: tabular-nums; }
 .tile__cap .d { grid-area: 2 / 3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tile__cap .d::before { content: '▶'; font-size: 7px; margin-right: .7em; position: relative; top: -1px; }
 .tile:hover .tile__cap .d, .tile:focus-within .tile__cap .d { color: var(--fg); }

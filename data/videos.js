@@ -1,7 +1,20 @@
 // Список роликов сайта. Новый ролик = новая запись здесь + три файла в папке media:
 //   <id>.mp4 (полный, со звуком), <id>-preview.mp4 (лёгкий, без звука), <id>.jpg (обложка).
+// cost – сколько долларов ушло на платную генерацию (картинки, видео, голос, музыка; вместе с неудачными пробами); 0 – без платной генерации.
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
+  {
+    id: 'youtube-channel-feed',
+    title: 'Channel Feed',
+    format: 'Motion',
+    date: '2026-12-16',
+    seconds: 21,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Motion design, edit, sound',
+    about: 'A phone scrolls through the channel’s six most-watched videos, with a real clip playing on every card and one swipe per beat. It ends on the real channel page and a tap on Subscribe.'
+  },
   {
     id: 'around-the-corner',
     title: 'Around the Corner',
@@ -9,6 +22,7 @@ window.VIDEOS = [
     date: '2026-12-12',
     seconds: 18,
     ratio: [9, 16],
+    cost: 4.64,
     client: 'United HVAC Motors',
     role: 'Idea, AI footage, screen insert, edit, sound',
     about: 'A motor, a box and a phone peek out from behind HVAC units. Three shots, no voice-over. The last one lands on the store search with a real model number typed in.'
@@ -20,6 +34,7 @@ window.VIDEOS = [
     date: '2026-12-11',
     seconds: 34,
     ratio: [9, 16],
+    cost: 3.79,
     client: 'United HVAC Motors',
     role: 'Script, AI footage, voice-over, edit, sound',
     about: 'A family eats dinner in winter coats: the thermostat reads 55°F. The furnace didn’t quit, one motor did. The ad shows which one and how fast a new one ships.'
@@ -31,6 +46,7 @@ window.VIDEOS = [
     date: '2026-12-03',
     seconds: 12,
     ratio: [4, 5],
+    cost: 0,
     client: 'United HVAC Motors',
     role: 'Animation, music edit',
     about: 'A static post with three customer reviews turned into a 12-second loop. The last frame matches the first, so it repeats without a visible cut.'
@@ -42,6 +58,7 @@ window.VIDEOS = [
     date: '2026-11-28',
     seconds: 18,
     ratio: [9, 16],
+    cost: 0,
     client: 'United HVAC Motors',
     role: 'Motion design, edit, sound',
     about: 'A finger swipes through the ECM motor line-up. Every card and every background change sits on a beat of the music.'
@@ -53,6 +70,7 @@ window.VIDEOS = [
     date: '2026-11-28',
     seconds: 76,
     ratio: [9, 16],
+    cost: 12.28,
     client: 'United HVAC Motors',
     role: 'Script, AI footage, voice-over, edit, subtitles',
     about: 'A customer orders a motor that looks identical to his old one, installs it, and it doesn’t run. The ad explains why you order by model number, not by looks.'

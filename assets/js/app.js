@@ -61,9 +61,10 @@
     }
 
     var cap = el('p', 'tile__cap');
-    cap.innerHTML = '<span class="n">' + pad(index + 1) + '</span><span class="t"></span><span class="f"></span><span class="d">' + clock(v.seconds) + '</span>';
+    cap.innerHTML = '<span class="n">' + pad(index + 1) + '</span><span class="t"></span><span class="f"></span><span class="d">' + clock(v.seconds) + '</span><span class="c"></span>';
     cap.querySelector('.t').textContent = v.title;
     cap.querySelector('.f').textContent = v.format;
+    cap.querySelector('.c').textContent = 'AI cost ' + money(v.cost);
     a.dataset.title = v.title;
     a.append(box, cap);
     return a;
@@ -148,7 +149,7 @@
     if (narrow.matches || !firstRow || !firstRow.length) return;
     var sum = firstRow.reduce(function (s, v) { return s + aspect(v); }, 0);
     var top = grid.getBoundingClientRect().top + window.scrollY;
-    var room = window.innerHeight - top - 58;
+    var room = window.innerHeight - top - 76;
     if (room < 300) return;
     var gaps = (firstRow.length - 1) * (parseFloat(getComputedStyle(root).getPropertyValue('--gap')) || 8);
     var width = Math.round(sum * room + gaps);
@@ -212,6 +213,7 @@
     grid.querySelectorAll('.tile').forEach(function (t) { quietWatch.observe(t); });
   }
 
+  function money(c) { c = Number(c) || 0; return c === 0 ? '$0' : '$' + c.toFixed(2); }
   function setText(id, text) { document.getElementById(id).textContent = text; }
 
   function open(index, withSound) {
@@ -228,6 +230,7 @@
     setText('v-date', month(v.date));
     setText('v-client', v.client);
     setText('v-role', v.role);
+    setText('v-cost', money(v.cost) + (Number(v.cost) ? ' in AI generation' : ', no paid AI generation'));
     viewer.style.setProperty('--ar', v.ratio[0] + ' / ' + v.ratio[1]);
     player.poster = 'media/' + v.id + '.jpg';
     player.src = 'media/' + v.id + '.mp4';

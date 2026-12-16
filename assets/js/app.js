@@ -126,14 +126,20 @@
 
   function aspect(v) { return v.ratio[0] / v.ratio[1]; }
   // Не больше 5 роликов в ряду (просьба Виталика 16.12.2026); лишние переходят на следующий ряд.
-  // На узком экране в ряду меньше роликов – сколько влезает. Все ряды одной высоты: неполный ряд не растягивается.
+  // На компьютере всегда 5 (на 25" мониторе прежний расчёт давал 4 – исправлено 16.12.2026); на телефоне – по 2. Все ряды одной высоты: неполный ряд не растягивается.
   var MAX_IN_ROW = 5;
   function plan(items) {
     var width = grid.clientWidth || window.innerWidth;
     var target = narrow.matches ? 340 : Math.max(320, Math.min(800, window.innerHeight - 215));
     var total = items.reduce(function (s, v) { return s + aspect(v); }, 0);
     var rows = Math.max(1, Math.min(items.length, Math.round(total * target / width)));
-    var per = Math.max(1, Math.min(MAX_IN_ROW, Math.ceil(items.length / rows)));
+    var per;
+    if (narrow.matches) per = Math.max(1, Math.min(MAX_IN_ROW, Math.ceil(items.length / rows)));
+    else {
+      // Компьютер: всегда 5 в ряд; меньше – только если плитки стали бы ниже 300 px (очень узкое окно).
+      per = Math.min(MAX_IN_ROW, items.length);
+      while (per > 1 && width / items.slice(0, per).reduce(function (s, v) { return s + aspect(v); }, 0) < 300) per--;
+    }
     var out = [];
     for (var i = 0; i < items.length; i += per) out.push(items.slice(i, i + per));
     return out;

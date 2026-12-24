@@ -4,19 +4,6 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
-    id: 'postrunner-trial',
-    title: 'PostRunner Trial',
-    format: 'UGC ad',
-    date: '2026-01-01',
-    seconds: 10,
-    ratio: [4, 5],
-    cost: 0,
-    client: 'United HVAC Motors',
-    role: 'Trial upload, will be removed',
-    about: 'A trial upload. It\'s here to check quotes "like these" and the new way to add videos.',
-    post: 'pst_KQMkQ1QxDeCy2dgV'
-  },
-  {
     id: 'read-our-blog',
     title: 'Read Our Blog',
     format: '3D motion',

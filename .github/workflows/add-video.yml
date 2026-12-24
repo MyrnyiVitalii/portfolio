@@ -1,0 +1,51 @@
+# Новый ролик на сайт из программы PostRunner: сжать видео, положить в media/ и дописать data/videos.js.
+name: Add video
+run-name: ${{ inputs.job }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Post id from PostRunner
+        required: true
+        type: string
+      payload:
+        description: Video data (JSON)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+
+# По одному: два ролика сразу не должны править один файл.
+concurrency:
+  group: add-video
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Проверка ключа при подключении канала: задание запустилось – ключ подходит, делать ничего не нужно.
+    if: ${{ inputs.job != 'check' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Add the video
+        env:
+          JOB: ${{ inputs.job }}
+          PAYLOAD: ${{ inputs.payload }}
+        run: node .github/add-video.mjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing to add"; exit 0; fi
+          git config user.name "MyrnyiVitalii"
+          git config user.email "MyrnyiVitalii@users.noreply.github.com"
+          git add -A media data index.html
+          git commit -m "Add a video from PostRunner"
+          git push
+          # Правка из задания сайт сама не пересобирает – просим об этом отдельно.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

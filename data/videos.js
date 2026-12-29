@@ -5,6 +5,19 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'except-one',
+    title: 'Except One',
+    tech: '3D',
+    format: 'Cartoon',
+    date: '2026-12-29',
+    seconds: 27,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, 3D paper town and animation in Blender, edit, sound',
+    about: 'On a snowy evening every house in a paper town is warm, except one. A van brings a box, and a blower motor climbs out, slides into the furnace and gets plugged in. The heat rises through the house, and the family throws off its winter hats. The scene moves in small steps, like stop-motion with real paper, and even the brand’s closing screen is cut from paper. Built with code in Claude Code.'
+  },
+  {
     id: 'company-in-30-photos',
     title: 'The Company in 30 Photos',
     tech: '2D',

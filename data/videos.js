@@ -5,6 +5,19 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'company-in-30-photos',
+    title: 'The Company in 30 Photos',
+    tech: '2D',
+    format: 'Motion',
+    date: '2026-12-29',
+    seconds: 27,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, script, motion design, edit, sound',
+    about: 'Thirty photos cut to the beat tell the whole story of the company. A crate of dead motors, the team, the founder, then every step in the workshop: taken apart, cleaned, painted, rebuilt, tested. It ends at the customer’s door. Almost every photo is real, from the company’s own archive and customer reviews. Built with code in Claude Code.'
+  },
+  {
     id: 'tell-us-how-it-runs',
     title: 'Tell Us How It Runs',
     tech: '3D',

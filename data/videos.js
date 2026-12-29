@@ -4,6 +4,18 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'wall-of-reviews',
+    title: 'Wall of Reviews',
+    format: 'Motion',
+    date: '2026-12-29',
+    seconds: 21,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, motion design, 3D motor in Blender, edit, sound',
+    about: 'The camera flies along a wall of real customer reviews and a yellow marker picks out the words that matter: $1,500 saved, delivered the next day. Then a 3D motor lands with a stack of promises. The host is cut from one of the company’s own videos.'
+  },
+  {
     id: 'bon-voyage',
     title: 'Bon Voyage',
     format: '3D motion',

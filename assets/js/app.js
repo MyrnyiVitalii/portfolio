@@ -27,6 +27,9 @@
     });
   }
 
+  // Файл ролика: обычный лежит в media, у закрытого – расшифрованная копия в памяти браузера.
+  function file(v, end) { return v._files ? v._files[end] : 'media/' + v.id + end; }
+
   function tile(v, index) {
     var a = el('article', 'tile');
     a.style.setProperty('--ar', v.ratio[0] + ' / ' + v.ratio[1]);
@@ -36,12 +39,12 @@
     link.href = '#' + v.id;
     link.setAttribute('aria-label', 'Play ' + v.title + ', ' + v.format + ', ' + clock(v.seconds));
     var img = el('img');
-    img.src = 'media/' + v.id + '.jpg'; img.alt = ''; img.decoding = 'async';
+    img.src = file(v, '.jpg'); img.alt = ''; img.decoding = 'async';
     if (index > 4) img.loading = 'lazy';
     var vid = el('video');
     vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'none';
     vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.setAttribute('aria-hidden', 'true');
-    vid.dataset.src = 'media/' + v.id + '-preview.mp4';
+    vid.dataset.src = file(v, '-preview.mp4');
     link.append(img, vid);
     link.addEventListener('click', function (e) { e.preventDefault(); open(index, true); });
 
@@ -238,8 +241,8 @@
     setText('v-role', v.role);
     setText('v-cost', money(v.cost) + (Number(v.cost) ? ' in AI generation' : ', no paid AI generation'));
     viewer.style.setProperty('--ar', v.ratio[0] + ' / ' + v.ratio[1]);
-    player.poster = 'media/' + v.id + '.jpg';
-    player.src = 'media/' + v.id + '.mp4';
+    player.poster = file(v, '.jpg');
+    player.src = file(v, '.mp4');
     player.muted = false;
     if (!viewer.open) viewer.showModal();
     viewer.scrollTop = 0;
@@ -307,6 +310,40 @@
   render();
 
   // Ссылка вида …/#dinner-in-coats сразу открывает этот ролик.
+  function openById(id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) { open(i, false); return true; } }
   var id = decodeURIComponent(location.hash.slice(1));
-  if (id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) { open(i, false); break; } }
+  if (id) openById(id);
+
+  // Закрытые ролики: файлы в media/p зашифрованы, ключ есть только в личной ссылке …/#k=<ключ>. После первого открытия браузер его помнит.
+  function unlock() {
+    var m = /^#k=([\w-]{22})$/.exec(location.hash), key = m && m[1], saved = null;
+    try { saved = localStorage.getItem('pf-key'); } catch (e) {}
+    key = key || saved;
+    if (!key || !window.crypto || !crypto.subtle) return;
+    var raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/') + '=='), function (c) { return c.charCodeAt(0); });
+    crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (k) {
+      function get(name) {
+        return fetch('media/p/' + name + '.bin').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+          .then(function (b) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12)); });
+      }
+      function url(name, type) { return get(name).then(function (b) { return URL.createObjectURL(new Blob([b], { type: type })); }); }
+      return get('list').then(function (b) {
+        try { localStorage.setItem('pf-key', key); } catch (e) {}
+        return Promise.all(JSON.parse(new TextDecoder().decode(b)).map(function (v) {
+          return Promise.all([url(v.private + 'c', 'image/jpeg'), url(v.private + 'b', 'video/mp4'), url(v.private + 'a', 'video/mp4')]).then(function (u) {
+            v._files = { '.jpg': u[0], '-preview.mp4': u[1], '.mp4': u[2] };
+            v._i = -1;
+            videos.push(v);
+            return v;
+          });
+        }));
+      }).then(function (added) {
+        if (viewer.open || !added.length) { if (viewer.open) viewer.addEventListener('close', render, { once: true }); return; }
+        render();
+        if (m) openById(added[0].id);
+      });
+    }).catch(function () {});
+  }
+  unlock();
+  window.addEventListener('hashchange', function () { if (/^#k=/.test(location.hash)) location.reload(); });
 })();

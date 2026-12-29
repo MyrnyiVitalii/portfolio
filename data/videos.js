@@ -4,6 +4,18 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'whats-inside',
+    title: 'What’s Inside',
+    format: '3D motion',
+    date: '2026-12-29',
+    seconds: 26,
+    ratio: [9, 16],
+    cost: 0.12,
+    client: 'United HVAC Motors',
+    role: 'Idea, 3D motor and animation in Blender, edit, sound',
+    about: 'A blower motor bursts into 37 parts on the bass hit, drifts apart and snaps back together on the beat. The 3D model is built from photos of the real motor. Behind it, a shopper finds that same motor on the company’s website and adds it to the cart. No AI footage, only the music is AI-generated.'
+  },
+  {
     id: 'wall-of-reviews',
     title: 'Wall of Reviews',
     format: 'Motion',

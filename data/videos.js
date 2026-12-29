@@ -4,6 +4,18 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'bon-voyage',
+    title: 'Bon Voyage',
+    format: '3D motion',
+    date: '2026-12-29',
+    seconds: 26,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, 3D animation in Blender, motion design, edit, sound',
+    about: 'A furnace motor travels like an airline passenger: baggage belt, departure board, X-ray, boarding pass, then a winding road from Tampa to Phoenix. Every scene is 3D built with code and cut to the beat. No AI footage.'
+  },
+  {
     id: 'read-our-blog',
     title: 'Read Our Blog',
     format: '3D motion',

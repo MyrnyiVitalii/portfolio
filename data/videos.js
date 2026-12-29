@@ -5,6 +5,19 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'tell-us-how-it-runs',
+    title: 'Tell Us How It Runs',
+    tech: '3D',
+    format: 'Motion',
+    date: '2026-12-29',
+    seconds: 17,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, 3D scene in Blender, motion design, edit, sound',
+    about: 'A phone lies on a workbench and four real store reviews rise from it, each with a photo of the motor it was written about. Then the camera rushes into flowing green liquid, where a review form fills itself in: five stars, a typed line, “Thank you!”. The ad asks buyers to leave a review of their own. Built with code in Claude Code.'
+  },
+  {
     id: 'your-motor-number',
     title: 'Got a Motor Number?',
     tech: '3D',

@@ -5,6 +5,19 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'your-motor-number',
+    title: 'Got a Motor Number?',
+    tech: '3D',
+    format: 'Motion',
+    date: '2026-12-29',
+    seconds: 25,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, 3D motor and animation in Blender, edit, sound',
+    about: 'Cards with real part numbers fly to a blower motor and circle it as if it were a magnet. Then the motor spins on the beat: each turn brings a new number on its label and a new reason to buy behind it, from the 2-year warranty to free 2-day shipping. The last card flies straight into the screen. Built with code in Claude Code, the music is AI-generated.'
+  },
+  {
     id: 'whats-inside',
     title: 'What’s Inside',
     tech: '3D',

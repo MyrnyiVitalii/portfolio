@@ -34,7 +34,7 @@
 
     var link = el('a', 'tile__media');
     link.href = '#' + v.id;
-    link.setAttribute('aria-label', 'Play ' + v.title + ', ' + v.format + ', ' + clock(v.seconds));
+    link.setAttribute('aria-label', 'Play ' + v.title + ', ' + (v.tech ? v.tech + ', ' : '') + v.format + ', ' + clock(v.seconds));
     var img = el('img');
     img.src = 'media/' + v.id + '.jpg'; img.alt = ''; img.decoding = 'async';
     if (index > 4) img.loading = 'lazy';
@@ -61,9 +61,10 @@
     }
 
     var cap = el('p', 'tile__cap');
-    cap.innerHTML = '<span class="n">' + pad(index + 1) + '</span><span class="t"></span><span class="f"></span><span class="d">' + clock(v.seconds) + '</span><span class="c"></span>';
+    cap.innerHTML = '<span class="n">' + pad(index + 1) + '</span><span class="t"></span><span class="f"><b></b> <i></i></span><span class="d">' + clock(v.seconds) + '</span><span class="c"></span>';
     cap.querySelector('.t').textContent = v.title;
-    cap.querySelector('.f').textContent = v.format;
+    cap.querySelector('.f b').textContent = v.tech || v.format;
+    cap.querySelector('.f i').textContent = v.tech ? v.format : '';
     cap.querySelector('.c').textContent = 'AI cost ' + money(v.cost);
     a.dataset.title = v.title;
     a.append(box, cap);
@@ -231,7 +232,7 @@
     setText('v-count', pad(index + 1) + ' / ' + pad(list.length));
     setText('v-title', v.title);
     setText('v-about', v.about);
-    setText('v-format', v.format);
+    setText('v-format', v.tech ? v.tech + ' · ' + v.format : v.format);
     setText('v-length', clock(v.seconds));
     setText('v-date', month(v.date));
     setText('v-client', v.client);

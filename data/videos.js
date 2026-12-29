@@ -1,23 +1,26 @@
 // Список роликов сайта. Новый ролик = новая запись здесь + три файла в папке media:
 //   <id>.mp4 (полный, со звуком), <id>-preview.mp4 (лёгкий, без звука), <id>.jpg (обложка).
 // cost – сколько долларов ушло на платную генерацию (картинки, видео, голос, музыка; вместе с неудачными пробами); 0 – без платной генерации.
+// tech – техника на плитке: 3D, 2D, AI video, Cartoon, Live + AI (нет записи – на плитке только format).
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
     id: 'whats-inside',
     title: 'What’s Inside',
-    format: '3D motion',
+    tech: '3D',
+    format: 'Motion',
     date: '2026-12-29',
     seconds: 26,
     ratio: [9, 16],
     cost: 0.12,
     client: 'United HVAC Motors',
     role: 'Idea, 3D motor and animation in Blender, edit, sound',
-    about: 'A blower motor bursts into 37 parts on the bass hit, drifts apart and snaps back together on the beat. The 3D model is built from photos of the real motor. Behind it, a shopper finds that same motor on the company’s website and adds it to the cart. No AI footage, only the music is AI-generated.'
+    about: 'A blower motor bursts into 37 parts on the bass hit, drifts apart and snaps back together on the beat. The 3D model is built from photos of the real motor. Behind it, a shopper finds that same motor on the company’s website and adds it to the cart. Built with code in Claude Code, the music is AI-generated.'
   },
   {
     id: 'wall-of-reviews',
     title: 'Wall of Reviews',
+    tech: '2D + 3D',
     format: 'Motion',
     date: '2026-12-29',
     seconds: 21,
@@ -30,20 +33,22 @@ window.VIDEOS = [
   {
     id: 'bon-voyage',
     title: 'Bon Voyage',
-    format: '3D motion',
+    tech: '3D',
+    format: 'Motion',
     date: '2026-12-29',
     seconds: 26,
     ratio: [9, 16],
     cost: 0,
     client: 'United HVAC Motors',
     role: 'Idea, 3D animation in Blender, motion design, edit, sound',
-    about: 'A furnace motor travels like an airline passenger: baggage belt, departure board, X-ray, boarding pass, then a winding road from Tampa to Phoenix. Every scene is 3D built with code and cut to the beat. No AI footage.',
+    about: 'A furnace motor travels like an airline passenger: baggage belt, departure board, X-ray, boarding pass, then a winding road from Tampa to Phoenix. Every scene is 3D and cut to the beat. Built with code in Claude Code.',
     post: 'pst_GKqPoRuGPJIAHv8R'
   },
   {
     id: 'read-our-blog',
     title: 'Read Our Blog',
-    format: '3D motion',
+    tech: '3D',
+    format: 'Motion',
     date: '2026-12-16',
     seconds: 30,
     ratio: [9, 16],
@@ -55,6 +60,7 @@ window.VIDEOS = [
   {
     id: 'youtube-channel-feed',
     title: 'Channel Feed',
+    tech: '2D',
     format: 'Motion',
     date: '2026-12-16',
     seconds: 21,
@@ -67,6 +73,7 @@ window.VIDEOS = [
   {
     id: 'around-the-corner',
     title: 'Around the Corner',
+    tech: 'AI video',
     format: 'Product ad',
     date: '2026-12-12',
     seconds: 18,
@@ -79,6 +86,7 @@ window.VIDEOS = [
   {
     id: 'dinner-in-coats',
     title: 'Dinner in Coats',
+    tech: 'AI video',
     format: 'UGC ad',
     date: '2026-12-11',
     seconds: 34,
@@ -91,6 +99,7 @@ window.VIDEOS = [
   {
     id: 'customer-reviews',
     title: 'Customer Reviews',
+    tech: '2D',
     format: 'Motion',
     date: '2026-12-03',
     seconds: 12,
@@ -103,6 +112,7 @@ window.VIDEOS = [
   {
     id: 'motor-carousel',
     title: 'Motor Carousel',
+    tech: '2D',
     format: 'Product ad',
     date: '2026-11-28',
     seconds: 18,
@@ -115,6 +125,7 @@ window.VIDEOS = [
   {
     id: 'basically-the-same',
     title: 'Basically the Same',
+    tech: 'AI video',
     format: 'UGC ad',
     date: '2026-11-28',
     seconds: 76,

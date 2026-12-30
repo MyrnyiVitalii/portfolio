@@ -5,6 +5,19 @@
 // date – дата готовности ролика (ГГГГ-ММ-ДД): по ней работает сортировка «от новых к старым».
 window.VIDEOS = [
   {
+    id: 'claw-machine',
+    title: 'Claw Machine',
+    tech: '3D',
+    format: 'Motion',
+    date: '2026-12-30',
+    seconds: 28,
+    ratio: [9, 16],
+    cost: 0,
+    client: 'United HVAC Motors',
+    role: 'Idea, 3D motors and animation in Blender, edit, sound',
+    about: 'Picking a blower motor by its looks turns into an arcade game. The claw misses once, drops the second motor, and the display lights up: MISS. Then the camera finds the model number on a label, the claw takes that exact motor and the confetti flies. All five motors are 3D models with real labels, and the ending gives a phone number for anyone still guessing. Built with code in Claude Code.'
+  },
+  {
     id: 'except-one',
     title: 'Except One',
     tech: '3D',

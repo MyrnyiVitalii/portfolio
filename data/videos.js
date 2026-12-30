@@ -15,7 +15,7 @@ window.VIDEOS = [
     cost: 0,
     client: 'United HVAC Motors',
     role: 'Idea, 3D motors and animation in Blender, edit, sound',
-    about: 'Picking a blower motor by its looks turns into an arcade game. The claw misses once, drops the second motor, and the display lights up: MISS. Then the camera finds the model number on a label, the claw takes that exact motor and the confetti flies. All five motors are 3D models with real labels, and the ending gives a phone number for anyone still guessing. Built with code in Claude Code.'
+    about: 'Picking a blower motor by its looks turns into an arcade game. The claw drops the first motor, then the second, and the display lights up: MISS. Then the camera finds the model number on a label, the claw takes that exact motor and the confetti flies. All five motors are 3D models with real labels, and the ending gives a phone number for anyone still guessing. Built with code in Claude Code.'
   },
   {
     id: 'except-one',
